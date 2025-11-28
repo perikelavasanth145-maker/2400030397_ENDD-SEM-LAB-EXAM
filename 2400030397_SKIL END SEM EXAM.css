@@ -1,0 +1,242 @@
+:root {
+    --primary-color: white;
+    --secondary-color: black;
+    --background-light:blue;
+    --text-dark: ;
+    --sidebar-width: 250px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-light);
+    color: var(--text-dark);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.dashboard-container {
+    display: grid;
+    grid-template-areas:
+        "sidebar header"
+        "sidebar main";
+    grid-template-columns: var(--sidebar-width) 1fr;
+    grid-template-rows: 60px 1fr;
+    min-height: 100vh;
+}
+
+.top-bar {
+    grid-area: header;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5em;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.top-nav a {
+    margin-left: 20px;
+    color: var(--secondary-color);
+    transition: color 0.3s;
+}
+
+.top-nav a:hover {
+    color: var(--primary-color);
+}
+
+.sidebar {
+    grid-area: sidebar;
+    background-color: var(--primary-color);
+    color: white;
+    padding-top: 20px;
+    height: 100%;
+    position: sticky;
+    top: 0;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 15px 20px;
+    font-size: 1.1em;
+    transition: background-color 0.3s;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li a.active {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.sidebar ul li a i {
+    margin-right: 10px;
+}
+
+.main-content {
+    grid-area: main;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+.page-title {
+    margin-bottom: 25px;
+    color: #333;
+}
+
+.quick-stats {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.stat-card {
+    flex: 1;
+    min-width: 200px;
+    text-align: center;
+}
+
+.stat-card h3 {
+    font-size: 1em;
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+}
+
+.stat-card .stat-number {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.secondary-sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.notifications ul,
+.recent-activities ul {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 15px;
+}
+
+.notifications li,
+.recent-activities li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 0.95em;
+}
+
+.notifications li:last-child,
+.recent-activities li:last-child {
+    border-bottom: none;
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.75em;
+    font-weight: 600;
+    margin-right: 8px;
+}
+
+.badge.new { background-color: #28a745; color: white; }
+.badge.info { background-color: var(--primary-color); color: white; }
+.badge.warn { background-color: #ffc107; color: #333; }
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        grid-template-areas:
+            "header"
+            "sidebar"
+            "main";
+        grid-template-columns: 1fr;
+        grid-template-rows: 60px auto 1fr;
+    }
+
+    .sidebar {
+        width: 100%;
+        position: relative;
+        padding-top: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .sidebar ul {
+        display: flex;
+        overflow-x: auto;
+        padding: 5px 0;
+        justify-content: space-around;
+    }
+
+    .sidebar ul li a {
+        padding: 10px 15px;
+        text-align: center;
+    }
+    
+    .sidebar ul li a span {
+        display: none; 
+    }
+    
+    .sidebar ul li a i {
+        margin-right: 0;
+        font-size: ;
+        display: block;
+        margin-bottom: ;
+    }
+    
+    .main-content {
+        padding: ;
+    }
+
+    .quick-stats {
+        flex-direction: column;
+    }
+    
+    .stat-card {
+        flex: none;
+        width: 100%;
+    }
+
+    .secondary-sections {
+        grid-template-columns: 1fr;
+    }
+    
+    .top-bar {
+        font-size: ;
+    }
+
+    .logo {
+        font-size: ;
+    }
+
+    .top-nav a {
+        margin-left: 10px;
+        font-size: 0.9em;
+    }
+}
